@@ -26,6 +26,7 @@ Esta sección inicia en una página nueva.
 | V1.7    | 12/11/2026 | Paucar Meneses, Jeremy Alión         | Evidencias de ejecución                                               |
 | V1.7    | 12/11/2026 | Ramirez Cabrera, Kenyi Efrain        | Capítulo VII: 7.2.1.3, 7.2.1.4, 7.2.1.6                                                  |
 | V1.7    | 12/11/2026 | Ramirez Cabrera, Kenyi Efrain        | TB2: completada                                                |
-
-
-<!-- Agregar una fila por cada modificación relevante (nueva sección, corrección o mejora) antes de cada entrega. -->
+| V1.8 | 29/11/2026 | Muñoz Vilcapoma, Mauricio Rigoberto | Integración local de la documentación TF1 de Sprint 2 y de sus recursos de apoyo. |
+| V1.9 | 29/11/2026 | Muñoz Vilcapoma, Mauricio Rigoberto | Actualización de 7.2.2.1–7.2.2.8 con coordinaciones registradas, tablero público y evidencia vinculada a revisiones de producto. |
+| V1.10 | 29/11/2026 | Muñoz Vilcapoma, Mauricio Rigoberto | Sprint 2 de TF1 reunido en un archivo, con las tablas de la consigna y capturas de Edge y Coolify. |
+| V1.11 | 30/11/2026 | Rojas Reategui, Victor Manuel | Versión TF1 del Informe.  |
