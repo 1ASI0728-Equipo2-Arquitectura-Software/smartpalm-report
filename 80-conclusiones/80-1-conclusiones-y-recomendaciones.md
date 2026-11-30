@@ -12,3 +12,6 @@ La comprobación del 29/11/2026 registró el acceso a Swagger, una consulta exit
 ### Recomendaciones
 
 El Sprint 2 reúne las [evidencias de cierre](../70-chapter-7-product-implementation-validation-deployment/72-solution-implementation/72-2-Sprint-2.md#evidencias-de-cierre-de-tf1).
+
+### Video About The Team
+Enlace: https://lix.li/yMtGRF 
