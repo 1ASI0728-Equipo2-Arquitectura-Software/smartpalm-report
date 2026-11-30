@@ -464,3 +464,35 @@ En el panel de despliegue, Coolify muestra despliegues con estado Success para G
 | SmartPalm.FieldService | develop / [e9d1d1605022](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/tree/e9d1d1605022fa8c3df45b260cc2d626ff397a8b) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/blob/e9d1d1605022fa8c3df45b260cc2d626ff397a8b/Dockerfile) · [compose.production.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/blob/e9d1d1605022fa8c3df45b260cc2d626ff397a8b/compose.production.yaml) |
 | SmartPalm.ApiGateway | develop / [a732540845e6](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/tree/a732540845e60771e46397a1b861984f3d89938d) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/blob/a732540845e60771e46397a1b861984f3d89938d/Dockerfile) · [compose.production.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/blob/a732540845e60771e46397a1b861984f3d89938d/compose.production.yaml) |
 | SmartPalm-WebApp | develop / [8c0df0eb387a](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-WebApp/tree/8c0df0eb387ae606d82bb6682376b0ffec893de5) | [write-env.mjs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-WebApp/blob/8c0df0eb387ae606d82bb6682376b0ffec893de5/scripts/write-env.mjs) · [package.json](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-WebApp/blob/8c0df0eb387ae606d82bb6682376b0ffec893de5/package.json) |
+
+#### 7.2.2.8. Team Collaboration Insights during Sprint
+
+**Distribución por frentes.** Camila Conde y Kenyi Ramirez estuvieron a cargo de la revisión de frontend. Mauricio Muñoz coordinó el informe y Jeremy Paucar estuvo a cargo de la revisión de IA.
+
+**Actividad en GitHub.** Los repositorios de producto registraron 52 commits posteriores a TB2, incluidos 14 merges. Las tablas de [desarrollo](#7223-development-evidence-for-sprint-review) muestran los commits por repositorio.
+
+| Autor Git | Total | Sin merge | Merges | Repositorios con actividad |
+| --- | --- | --- | --- | --- |
+| VRojas1603 | 28 | 14 | 14 | SmartPalm-WebApp, SmartPalm.AgronomyService, SmartPalm.AlertService, SmartPalm.ApiGateway, SmartPalm.CropService, SmartPalm.DeviceService, SmartPalm.FieldService, SmartPalm.IdentityService, SmartPalm.IngestionService |
+| asmip_10 | 24 | 24 | 0 | SmartPalm.AgronomyService, SmartPalm.AlertService, SmartPalm.ApiGateway, SmartPalm.DeviceService, SmartPalm.FieldService, SmartPalm.IngestionService |
+
+![Fragmento del historial público de SmartPalm FieldService](../../assets/chapter7/sprint-2/collaboration/github-field-commits.jpg)
+
+La figura muestra parte de la actividad de FieldService. Mauricio coordinó y actualizó la documentación de TF1.
+
+| Team Member | GitHub Username | Sprint 2 Contribution |
+| --- | --- | --- |
+| Rojas Reategui, Victor Manuel | VRojas1603 | El historial registra 28 commits en productos, incluidos cambios de configuración e integración. |
+| Conde Isla, Camila Alessandra | camilac07 | Encargada de la revisión de frontend junto con Kenyi Ramirez. |
+| Muñoz Vilcapoma, Mauricio Rigoberto | MauricioMVilcapoma | Encargado de la coordinación y actualización del informe TF1. |
+| Ramirez Cabrera, Kenyi Efrain | Kenyi15upc | Encargado de la revisión de frontend junto con Camila Conde. |
+| Paucar Meneses, Jeremy Alión | asmip_10 | Encargado de la revisión de IA. El historial registra 24 commits de producto, incluidos cambios en recomendaciones y visitas. |
+
+##### Evidencias de cierre de TF1
+
+| Evidencia | Estado documentado |
+| --- | --- |
+| Aceptación de historias | El equipo confirmó el registro y la aceptación de TS002, TS003, TS004 y TS006 para el alcance del Sprint 2. |
+| Pruebas automatizadas | La ejecución local de xUnit registró 254 pruebas aprobadas, 0 fallidas y 0 omitidas. |
+| Ejecución y despliegue | Se comprobó Swagger, se documentaron los recorridos autenticados de administrador, agricultor y agrónomo y se incluyó la pantalla móvil de Reportería. |
+| Validación con usuarios | La entrevista de validación con el especialista incluye el enlace al video y un fotograma del registro. [7.3.2. Registro de Entrevistas](../73-validation-interviews/73-2-registro-de-entrevistas.md). |
