@@ -14,7 +14,7 @@
 
 **Docente:** Jara Palacios, Marino Humberto
 
-***INFORME DE TRABAJO FINAL - TB2***
+***INFORME DE TRABAJO FINAL - TF1***
 
 **Startup:** TempWise
 

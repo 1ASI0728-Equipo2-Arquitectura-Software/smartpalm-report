@@ -6,7 +6,7 @@
 | :--- | :--- | :--- |
 | Organización GitHub | 1ASI0728-Equipo2-Arquitectura-Software | https://github.com/1ASI0728-Equipo2-Arquitectura-Software |
 | Informe del proyecto | smartpalm-report | https://github.com/1ASI0728-Equipo2-Arquitectura-Software/smartpalm-report |
-| Landing Page | SmartPalm-LandingPage | https://github.com/upc-202601-1asi0572-6779-teamwise/website |
+| Landing Page | SmartPalm-LandingPage | https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-LandingPage |
 | Web Application | SmartPalm-WebApp | https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-WebApp |
 | API Gateway | SmartPalm.ApiGateway | https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway |
 | Device Service | SmartPalm.DeviceService | https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.DeviceService |
@@ -24,7 +24,8 @@
 
 | Herramienta | Descripción | URL |
 | :--- | :--- | :--- |
-| Trello | Product Backlog y Task Board | https://trello.com/b/HSjBsXFx/grupo-2-fundamentos-de-arquitectura-de-software |
+| Trello histórico | Tablero de una entrega previa | https://trello.com/b/HSjBsXFx/grupo-2-fundamentos-de-arquitectura-de-software |
+| Trello Sprint 2 | Tablero consultado el 29/11/2026 | https://trello.com/b/wxZuKrtR/smartpalm-sprint-2-tf1 |
 
 ### Diagramas en Miro
 
