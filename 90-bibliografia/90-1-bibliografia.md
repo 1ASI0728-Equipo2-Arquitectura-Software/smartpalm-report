@@ -22,7 +22,7 @@ Nielsen, J. (1994). *10 usability heuristics for user interface design*. Nielsen
 
 Preston-Werner, T. (2013). *Semantic Versioning 2.0.0*. https://semver.org/
 
-Scrum.org. (2020). *The Scrum Guide: The definitive guide to Scrum*. https://scrumguides.org/scrum-guide.html
+Schwaber, K., & Sutherland, J. (2020). *The Scrum Guide: The definitive guide to Scrum — The rules of the game*. [Versión oficial](https://scrumguides.org/scrum-guide.html?lang=en).
 
 Vernon, V. (2013). *Implementing domain-driven design*. Addison-Wesley.
 
@@ -46,8 +46,20 @@ Gobierno Regional de Ucayali. (2016). *Plan de Competitividad de la Palma Aceite
 
 Instituto Nacional de Innovación Agraria [INIA]. (2018). *Manual del cultivo de palma aceitera para la región Ucayali*. Ministerio de Agricultura y Riego del Perú.
 
-Ministerio de Agricultura y Riego del Perú [MIDAGRI]. (2021). *Resolución Ministerial N.º 0120-2021-MIDAGRI: Lineamientos para la cadena productiva del aceite de palma en el Perú*. El Peruano.
+Ministerio de Desarrollo Agrario y Riego. (2021). *Resolución Ministerial N.º 0120-2021-MIDAGRI*. [Ficha oficial](https://www.gob.pe/institucion/midagri/normas-legales/1901293-0120-2021-midagri).
 
-Ministerio de Agricultura y Riego del Perú [MIDAGRI]. (2026). *Resolución Ministerial N.º 0046-2026-MIDAGRI: Designación de la palma aceitera como cultivo estratégico para la agricultura familiar*. El Peruano.
+Ministerio de Desarrollo Agrario y Riego. (2026). *Resolución Ministerial N.º 0046-2026-MIDAGRI*. [Ficha oficial](https://www.gob.pe/institucion/midagri/normas-legales/7718810-0046-2026-midagri).
 
 Programa de las Naciones Unidas para el Desarrollo [PNUD]. (2022). *Proyecto Paisajes Productivos Sostenibles en la Amazonia Peruana (PPS)*. PNUD-GEF.
+
+
+
+### Fuentes del incremento TF1
+
+Equipo 2 — TempWise. (2026, noviembre). *Repositorios de SmartPalm* [código fuente e historial Git]. https://github.com/orgs/1ASI0728-Equipo2-Arquitectura-Software/repositories
+
+Equipo 2 — TempWise. (2026, 29 de noviembre, fecha de consulta). *SmartPalm — Sprint 2 — TF1* [tablero de Trello]. https://trello.com/b/wxZuKrtR/smartpalm-sprint-2-tf1
+
+SmartPalm. (2026, 29 de noviembre, fecha de consulta). *SmartPalm Platform API, v1* [contrato público]. https://api.smartpalm.tech/swagger/v1/swagger.json
+
+SmartPalm. (2026, 29 de noviembre, fecha de consulta). *SmartPalm WebApp* [aplicación web]. https://smartpalm-webapp.onrender.com/

@@ -1,6 +1,6 @@
 # Project Report Collaboration Insights
 
-**Enlace del Repositorio:** [Repositorio de Informes - Equipo 2](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/smartpalm-report)
+**Enlace del Repositorio:** https://github.com/1ASI0728-Equipo2-Arquitectura-Software/smartpalm-report
 
 En esta sección el equipo describe cómo se desarrollaron las actividades de elaboración del informe y presenta las capturas en imagen de los analíticos de colaboración y commits realizados en GitHub por los miembros del equipo.
 
@@ -46,3 +46,9 @@ La colaboración se distribuyó así:
 **Evidencias de Colaboración**
 
 ![gitflow](../assets/front-matter/tb2-graph.png)
+
+
+
+## TF1
+
+Muñoz Vilcapoma, Mauricio Rigoberto, coordinó la actualización del informe TF1. El trabajo documental reunió el Sprint Planning, el backlog y las evidencias de desarrollo, pruebas, ejecución y despliegue.
