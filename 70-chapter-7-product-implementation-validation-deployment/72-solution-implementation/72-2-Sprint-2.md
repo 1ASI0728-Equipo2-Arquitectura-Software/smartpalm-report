@@ -342,19 +342,135 @@ El 29/11/2026 se comprobó el acceso público a Swagger y al catálogo de planes
 
 La figura muestra el formulario de entrada. [7.2.2.6](#7226-services-documentation-evidence-for-sprint-review) conserva la respuesta HTTP y las capturas del Gateway. Las pantallas y rutas identificadas por lectura de código se describen en [7.2.2.3](#7223-development-evidence-for-sprint-review) con su revisión.
 
-**Administrador.** Tras iniciar sesión, se abrió Campo e IoT y se consultó la vista de Plantación y Gateway y sensores.
+**Administrador.** 
 
-![Campo e IoT en la sesión de administrador](../../assets/chapter7/sprint-2/execution/web-admin-campo.jpg)
+
+Vista del dashboard principal de administración con botones de acción rápida de las funcionalidades que ofrece.
+
+![admin-dashboard](../../assets/chapter7/sprint-2/execution/admin-dashboard.png)
+
+<br>
+
+Vista de sección de administración de usuarios, con la lista de usuarios registrados y la opción de crear un nuevo usuario.
+
+![admin-users](../../assets/chapter7/sprint-2/execution/admin-users.png)
+
+<br>
+
+Vista de sección de administración de plantaciones, con la lista de plantaciones registradas y la opción de crear una nueva.
+
+![admin-plantaciones](../../assets/chapter7/sprint-2/execution/admin-plantaciones.png)
+
+<br>
+
+Vista de sección de administración de suscripciones registradas y la opción de crear una nueva suscripción para un usuario.
+
+![admin-suscripciones](../../assets/chapter7/sprint-2/execution/admin-suscripciones.png)
+
+<br>
+
+Vista de sección de administración de planes registrados y la opción de gestionarlos. Además permite activar una suscripción para un usuario.
+
+![admin-planes-factura](../../assets/chapter7/sprint-2/execution/admin-planes-factura.png)
+
+<br>
+
+Vista de sección de dispositivos registrados y asignados a los usuarios de la plataforma junto con información detallada.
+
+![admin-dispositivos](../../assets/chapter7/sprint-2/execution/admin-dispositivos.png)
+
+<br>
+
+Vista de las alertas generadas por los dispositivos de los usuarios de la plataforma.
+
+![admin-alertas](../../assets/chapter7/sprint-2/execution/admin-alertas.png)
+
+<br>
+
+Vista de operaciones en campo donde permite administrar las visitas, inspecciones, intervenciones, reportes técnicos y recomendaciones de los usuarios de la plataforma.
+
+![admin-opera-campo](../../assets/chapter7/sprint-2/execution/admin-opera-campo.png)
+
+<br>
 
 **Agricultor.** Tras iniciar sesión, se abrió Monitoreo desde el panel de control. Se visualizaron los indicadores de gateways, salud del sector y lecturas fuera de rango.
 
 ![Monitoreo técnico en la sesión de agricultor](../../assets/chapter7/sprint-2/execution/web-agricultor-monitoreo.jpg)
 
-**Agrónomo.** Tras iniciar sesión, se consultó el resumen del sector en el panel de control agronómico. Luego se abrió Recomendaciones y se seleccionó la vista de recomendaciones generales.
+**Agrónomo.** 
 
-![Panel de control agronómico con la cuenta de prueba](../../assets/chapter7/sprint-2/execution/web-agronomo-panel.jpg)
+Vista principal del dashboard de agrónomo con indicadores de plantaciones, alertas, visitas programadas y resumenes.
 
-![Listado de recomendaciones generales en la sesión de agrónomo](../../assets/chapter7/sprint-2/execution/web-agronomo-recomendaciones.jpg)
+![agronomo-dashboard](../../assets/chapter7/sprint-2/execution/agronomo-dashboard.png)
+
+<br>
+
+Vista de cartera de plantaciones que tiene asignadas el agrónomo.
+
+![agronomo-plantaciones](../../assets/chapter7/sprint-2/execution/agronomo-plantaciones.png)
+
+<br>
+
+Vista sección monitoreo de las mediciones de los sensores de las plantaciones que tiene asignadas.
+
+![agronomo-monitoreo](../../assets/chapter7/sprint-2/execution/agronomo-monitoreo.png)
+
+<br>
+
+Vista alertas de las capturas de datos de los sensores de las plantaciones que tiene asignadas.
+
+![agronomo-alertas](../../assets/chapter7/sprint-2/execution/agronomo-alertas.png)
+
+<br>
+
+Vista de operaciones en campo donde permite administrar las visitas e inspecciones a realizar.
+
+![agronomo-visitas-inspecciones](../../assets/chapter7/sprint-2/execution/agronomo-visitas-inspecciones.png)
+
+<br>
+
+Vista de intervenciones en campo donde permite administrar las intervenciones técnicas a realizar.
+
+![agronomo-intervenciones](../../assets/chapter7/sprint-2/execution/agronomo-intervenciones.png)
+
+<br>
+
+Vista recomendaciones de las visitas realizadas por el agrónomo a las plantaciones que tiene asignadas.
+
+![agronomo-recomendaciones](../../assets/chapter7/sprint-2/execution/agronomo-recomendaciones.png)
+
+<br>
+
+Vista de los reportes técnicos generados por el agrónomo a las plantaciones que tiene asignadas.
+
+![agronomo-reportes](../../assets/chapter7/sprint-2/execution/agronomo-reportes.png)
+
+<br>
+
+Vista de la integración de la IA Agentica como asistente del agrónomo para generar diagnosticos y recomendaciones a partir de las lecturas de los sensores de las plantaciones que tiene asignadas.
+
+![agronomo-asistente01](../../assets/chapter7/sprint-2/execution/agronomo-asistente01.png) 
+
+<br>
+
+Generación de un diagnóstico a partir de las lecturas de los sensores de las plantaciones que tiene asignadas.
+
+![agronomo-asistente02](../../assets/chapter7/sprint-2/execution/agronomo-asistente02.png) 
+
+<br>
+
+Diagnóstico generado por la IA Agentica a partir de las lecturas de los sensores de las plantaciones que tiene asignadas.
+
+![agronomo-asistente03](../../assets/chapter7/sprint-2/execution/agronomo-asistente03.png) 
+
+<br>
+
+Generación de borrador técnico a partir del diagnóstico generado por la IA Agentica a partir de las lecturas de los sensores de las plantaciones que tiene asignadas.
+
+![agronomo-asistente04](../../assets/chapter7/sprint-2/execution/agronomo-asistente04.png)
+
+<br>
+
 
 ##### Mobile Application Execution Evidence
 
@@ -443,13 +559,37 @@ La consulta pública `GET /api/v1/subscriptions/plans` devolvió **HTTP 200** y 
 
 El inventario de producción de Coolify muestra diez recursos en estado Running. Incluye el API Gateway, los siete microservicios, PostgreSQL y RabbitMQ.
 
-![Recursos de SmartPalm en ejecución en el entorno de producción de Coolify](../../assets/chapter7/sprint-2/deployment/coolify-recursos-produccion-tf1.png)
+Primera instancia en Vultr para los microservicios, api gateway y Coolify. Segunda instancia en Vultr para PostgreSQL y RabbitMQ.
+
+![instancias-vultr](../../assets/chapter7/sprint-2/deployment/instancias-vultr.png)
+
+<br>
+
+Panel de Coolify con los servicios desplegados y el estado Running. La captura muestra la instancia de Vultr que aloja los microservicios y el API Gateway.
+
+![panel-coolify](../../assets/chapter7/sprint-2/deployment/panel-coolify.png)
+
+<br>
+
+Todos los servicios desplegados en Coolify muestran estado Running. La captura muestra la instancia de Vultr que aloja PostgreSQL y RabbitMQ.
+
+![servicios-configurados](../../assets/chapter7/sprint-2/deployment/servicios.png)
+
+<br>
+
+Historial de despliegues recientes de SmartPalm en Coolify.
 
 ![Historial de despliegues recientes de SmartPalm en Coolify](../../assets/chapter7/sprint-2/deployment/coolify-despliegues-tf1.png)
 
-En el panel de despliegue, Coolify muestra despliegues con estado Success para Gateway, Field, Agronomy y Alert. La captura de la aplicación Gateway muestra el estado Running, el dominio HTTPS y el puerto 8080.
+<br>
+
+En el panel de despliegue, Coolify muestra despliegues con estado Success para Gateway, Field, Agronomy y Alert. La captura de la aplicación Gateway muestra el estado Running, el dominio HTTPS y el puerto 8080. El Api Gateway se configuró con la URL pública `https://api.smartpalm.tech` con dominio propio y el certificado TLS de Let's Encrypt.
 
 ![Estado y acceso del API Gateway en Coolify](../../assets/chapter7/sprint-2/deployment/coolify-gateway-acceso-tf1.png)
+
+![backend-desplegado](../../assets/chapter7/sprint-2/deployment/backend.png)
+
+<br>
 
 **Activos versionados.** Los repositorios de backend y Gateway contienen Dockerfile y configuración Compose en las revisiones indicadas. WebApp contiene el script de configuración de la URL del API para el build de producción. Los enlaces identifican los archivos declarativos.
 
@@ -479,6 +619,14 @@ En el panel de despliegue, Coolify muestra despliegues con estado Success para G
 ![Fragmento del historial público de SmartPalm FieldService](../../assets/chapter7/sprint-2/collaboration/github-field-commits.jpg)
 
 La figura muestra parte de la actividad de FieldService. Mauricio coordinó y actualizó la documentación de TF1.
+
+<br>
+
+La siguiente imagen muestra la actividad de la web app.
+
+![Evidencia-web-app](../../assets/chapter7/sprint-2/collaboration/web-app.png)
+
+<br>
 
 | Team Member | GitHub Username | Sprint 2 Contribution |
 | --- | --- | --- |
