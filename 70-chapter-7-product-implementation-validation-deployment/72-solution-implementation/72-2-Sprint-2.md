@@ -325,3 +325,142 @@ La ejecución incluyó pruebas de autenticación y acceso a recursos en entorno 
 Los resultados corresponden a las suites xUnit de los servicios y del API Gateway.
 
 **Criterios de aceptación en Gherkin.** Las historias TS002, TS003, TS004 y TS006 documentan sus escenarios con Dado, Cuando y Entonces. Cubren la consulta de alertas y actualización de umbrales, el registro de observaciones y recomendaciones, el acceso autorizado y denegado, y las operaciones sobre dispositivos con validación de identificadores. [3.2. User Stories](../../30-chapter-3-requirements-specification/32-user-stories/32-1-user-stories.md).
+
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+El 29/11/2026 se comprobó el acceso público a Swagger y al catálogo de planes, así como el ingreso a la aplicación web con los roles de administrador, agricultor y agrónomo.
+
+| Evidencia | Superficie | Observación registrada |
+| --- | --- | --- |
+| PUB-01 | https://api.smartpalm.tech/swagger/index.html | Se visualizó la interfaz pública del contrato. |
+| PUB-02 | https://api.smartpalm.tech/api/v1/subscriptions/plans | La petición GET anónima ejecutada desde Swagger devolvió HTTP 200 y los planes Seed, Harvest y Custom. |
+| PUB-03 | https://smartpalm-webapp.onrender.com/ | El navegador mostró la pantalla de inicio de sesión en `/auth/login`. |
+
+##### Web Application Execution Evidence
+
+![Pantalla pública de inicio de sesión de SmartPalm WebApp](../../assets/chapter7/sprint-2/execution/web-login.jpg)
+
+La figura muestra el formulario de entrada. [7.2.2.6](#7226-services-documentation-evidence-for-sprint-review) conserva la respuesta HTTP y las capturas del Gateway. Las pantallas y rutas identificadas por lectura de código se describen en [7.2.2.3](#7223-development-evidence-for-sprint-review) con su revisión.
+
+**Administrador.** Tras iniciar sesión, se abrió Campo e IoT y se consultó la vista de Plantación y Gateway y sensores.
+
+![Campo e IoT en la sesión de administrador](../../assets/chapter7/sprint-2/execution/web-admin-campo.jpg)
+
+**Agricultor.** Tras iniciar sesión, se abrió Monitoreo desde el panel de control. Se visualizaron los indicadores de gateways, salud del sector y lecturas fuera de rango.
+
+![Monitoreo técnico en la sesión de agricultor](../../assets/chapter7/sprint-2/execution/web-agricultor-monitoreo.jpg)
+
+**Agrónomo.** Tras iniciar sesión, se consultó el resumen del sector en el panel de control agronómico. Luego se abrió Recomendaciones y se seleccionó la vista de recomendaciones generales.
+
+![Panel de control agronómico con la cuenta de prueba](../../assets/chapter7/sprint-2/execution/web-agronomo-panel.jpg)
+
+![Listado de recomendaciones generales en la sesión de agrónomo](../../assets/chapter7/sprint-2/execution/web-agronomo-recomendaciones.jpg)
+
+##### Mobile Application Execution Evidence
+
+La pantalla de Reportería de SmartPalm móvil muestra cuatro opciones para generar informes: general, semanal, mensual y por bloque específico.
+
+![Opciones de generación de reportes en SmartPalm móvil](../../assets/chapter7/sprint-2/execution/movil-reporteria-tf1.png)
+
+En la segunda captura, Reportes recientes muestra un reporte mensual en formato HTML listo para descargar.
+
+![Reporte mensual en la lista de reportes recientes de SmartPalm móvil](../../assets/chapter7/sprint-2/execution/movil-reporte-mensual-tf1.png)
+
+##### Web Services Execution Evidence
+
+El Gateway respondió HTTP 200 a una consulta anónima del catálogo de planes. La respuesta y la figura de Swagger se incluyen en [Services Documentation](#7226-services-documentation-evidence-for-sprint-review).
+
+##### Embedded Application and IoT Execution Evidence
+
+El registro de ejecución del 27/11 muestra solicitudes POST de telemetría con HTTP 201 en Edge API y mensajes de reenvío hacia la nube. Los monitores serie de la captura original muestran actividad de Edge Node y del dispositivo IoT. La figura presenta un recorte del registro de Edge API con los identificadores ocultos. La evidencia corresponde a ese tramo y a ese momento.
+
+![Registro de recepción de telemetría en Edge API y reenvío a la nube](../../assets/chapter7/sprint-2/execution/iot-edge-tf1.png)
+
+#### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+**Repositorio de API Gateway:** https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway
+
+Swagger del API Gateway
+
+https://api.smartpalm.tech/swagger/v1/swagger.json
+
+El Swagger público del Gateway reúne 80 rutas y 101 operaciones. El commit [b72e292](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/commit/b72e292becc145cd0bf42ce4b983003d9162cef2) deduplica los esquemas idénticos en la revisión del Gateway probada localmente. La consulta pública del contrato y de `GET /health/live` devolvió HTTP 200.
+
+![Swagger público del API Gateway](../../assets/chapter7/sprint-2/services-documentation/swagger-overview.jpg)
+
+| Module | Resource | Main Actions | Sprint Relevance |
+| --- | --- | --- | --- |
+| Identity | `GET /api/v1/subscriptions/plans` | Lista el catálogo público de planes. | Respuesta HTTP 200 observada. |
+| Crop | `GET /api/v1/plantations/{plantationId}/sectors` | Consulta los sectores de una plantación. | Estructura de monitoreo. |
+| Device | `GET /api/v1/edge-gateways/{gatewayMac}/connectivity` | Consulta la conectividad del gateway. | Estado basado en ingestión reciente en el código examinado. |
+| Ingestion | `GET /api/v1/sectors/{sectorId}/sensor-readings` | Consulta lecturas por sector. | Acceso a telemetría en el ámbito autorizado. |
+| Alert | `GET /api/v1/alerts` | Consulta alertas del usuario. | Contrato consumido por el adaptador móvil. |
+| Agronomy | `POST /api/v1/sectors/{sectorId}/recommendations/diagnosis` | Devuelve diagnóstico a partir de lecturas. | El registro persistente de recomendaciones usa otro controlador. |
+| Field | `GET /api/v1/field/visits` | Consulta visitas de campo. | El borrador de visita está implementado en Field. |
+
+**Operaciones del contrato contrastadas con el código.** Los estados de la columna OpenAPI proceden de la definición publicada. La columna de código cita el controlador o la configuración del Gateway en la revisión seleccionada.
+
+| Verbo | Ruta | Parámetros y cuerpo | OpenAPI publicado | Comportamiento en código o respuesta observada | Fuente |
+| --- | --- | --- | --- | --- | --- |
+| GET | /api/v1/subscriptions/plans | Sin parámetros ni cuerpo. | 200 sin esquema de cuerpo. | 200 con lista de planes. | [SubscriptionsController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IdentityService/blob/3e7fe663b9c9fbb2e63cc7e4d24663895512a48a/SmartPalm.IdentityService.API/Interfaces/REST/Controllers/SubscriptionsController.cs) |
+| GET | /api/v1/edge-gateways/{gatewayMac}/connectivity | gatewayMac en ruta. | 200 ConnectivityStatusResponse. | El Gateway exige autenticación en la configuración examinada; el servicio construye la respuesta de conectividad. | [EdgeGatewaysController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.DeviceService/blob/ee4dd8819e048c54d91090e93489c827a4c00a66/SmartPalm.DeviceService.API/Interfaces/REST/Controllers/EdgeGatewaysController.cs) · [appsettings.json](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/blob/a732540845e60771e46397a1b861984f3d89938d/src/SmartPalm.ApiGateway/appsettings.json) |
+| GET | /api/v1/sectors/{sectorId}/sensor-readings | sectorId en ruta. from, to opcionales. | 200, arreglo SensorReadingResponse. | La consulta aplica el ámbito del actor autenticado. | [SectorDataController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IngestionService/blob/7da8bb6da6aa0ce7ff3c2a51756730fecc99ac9b/SmartPalm.IngestionService.API/Interfaces/REST/Controllers/SectorDataController.cs) |
+| GET / PATCH | /api/v1/devices/{deviceMac}/thresholds | deviceMac en ruta. PATCH recibe UpdateAgronomicThresholdResource. | GET: 200, arreglo ThresholdResponse. PATCH: 200 sin esquema de cuerpo. | El controlador distingue administrador y agrónomo; PATCH finaliza con Ok. | [AgronomicThresholdController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IngestionService/blob/7da8bb6da6aa0ce7ff3c2a51756730fecc99ac9b/SmartPalm.IngestionService.API/Interfaces/REST/Controllers/AgronomicThresholdController.cs) |
+| POST | /api/v1/sectors/{sectorId}/recommendations/diagnosis | sectorId en ruta. DiagnosisRequest con from, to y readings. | 200 sin esquema de cuerpo. | El controlador devuelve el diagnóstico con el resumen y contempla 502 ante fallo del proveedor. | [DiagnosisController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AgronomyService/blob/9b77c7e0b3cab84e763326d2697132c0f0fe828a/SmartPalm.AgronomyService.API/Interfaces/REST/Controllers/DiagnosisController.cs) |
+| POST | /api/v1/sectors/{sectorId}/recommendations | sectorId en ruta. CreateRecommendationResource. | 200 sin esquema de cuerpo. | El controlador usa Created, HTTP 201, con la URI de la recomendación. Es una diferencia entre código y contrato preservado. | [RecommendationsController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AgronomyService/blob/9b77c7e0b3cab84e763326d2697132c0f0fe828a/SmartPalm.AgronomyService.API/Interfaces/REST/Controllers/RecommendationsController.cs) |
+
+**Operaciones implementadas en el código fuente.** Los estados y tipos proceden de las declaraciones de los controladores.
+
+| Verbo | Ruta | Parámetros y condición | Respuestas declaradas en el controlador | Fuente |
+| --- | --- | --- | --- | --- |
+| POST | /api/v1/recommendations/{recommendationId}/explanation | recommendationId entero en ruta, sin cuerpo. Productor propietario y recomendación publicada. | 200 RecommendationExplanationResult; 400, 401, 403, 404 y 502 declarados. | [RecommendationExplanationsController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AgronomyService/blob/9b77c7e0b3cab84e763326d2697132c0f0fe828a/SmartPalm.AgronomyService.API/Interfaces/REST/Controllers/RecommendationExplanationsController.cs) · [RecommendationExplanationService.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AgronomyService/blob/9b77c7e0b3cab84e763326d2697132c0f0fe828a/SmartPalm.AgronomyService.API/Application/Internal/QueryServices/RecommendationExplanationService.cs) |
+| POST | /api/v1/field/visits/{visitId}/report-draft | visitId entero en ruta, sin parámetro de cuerpo en la acción. Agrónomo asignado y afiliado, visita completada con observaciones utilizables. | 200 ReportDraftResult; 401, 403, 404, 409, 422, 502 y 504 declarados. | [ReportDraftController.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/blob/e9d1d1605022fa8c3df45b260cc2d626ff397a8b/SmartPalm.FieldService.API/Interfaces/REST/Controllers/ReportDraftController.cs) · [ReportDraftService.cs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/blob/e9d1d1605022fa8c3df45b260cc2d626ff397a8b/SmartPalm.FieldService.API/Application/Internal/QueryServices/ReportDraftService.cs) · [appsettings.json](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/blob/a732540845e60771e46397a1b861984f3d89938d/src/SmartPalm.ApiGateway/appsettings.json) |
+
+La consulta pública `GET /api/v1/subscriptions/plans` devolvió **HTTP 200** y estos tres planes. La columna de precio reproduce el valor numérico de la respuesta, que no incluye moneda.
+
+| Plan | Precio | Ciclo | Máx. hectáreas | Máx. sensores | Máx. historial de plantaciones |
+| --- | --- | --- | --- | --- | --- |
+| Seed | 149 | Mensual | 50 | 20 | 3 |
+| Harvest | 349 | Mensual | null | null | null |
+| Custom | 0 | Mensual | null | null | null |
+
+![Respuesta HTTP 200 del catálogo de planes](../../assets/chapter7/sprint-2/services-documentation/subscription-plans-200.jpg)
+
+#### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+**Configuración de despliegue.** El backend se organizó en dos instancias de Vultr administradas con Coolify. Una aloja los servicios y el API Gateway. La otra aloja PostgreSQL y RabbitMQ.
+
+**Superficies observadas.** El 29/11/2026 se constató acceso a Swagger y una respuesta HTTP 200 del catálogo del Gateway. En la WebApp de Render se comprobó el inicio de sesión y la navegación con los roles de administrador, agricultor y agrónomo. Las capturas y el cuerpo se conservan en [7.2.2.5](#7225-execution-evidence-for-sprint-review) y [7.2.2.6](#7226-services-documentation-evidence-for-sprint-review). Estas comprobaciones describen la disponibilidad pública en la fecha de consulta.
+
+| Artifact | Deployment Status | URL / Environment |
+| --- | --- | --- |
+| API Gateway | Running en la captura de Coolify. Swagger público y catálogo consultados. | https://api.smartpalm.tech/swagger/index.html · SmartPalm / production |
+| Agronomy, Alert, Crop, Device, Field, Identity e Ingestion | Running en el inventario de producción. El historial visible registra despliegues exitosos de Field, Agronomy y Alert. | SmartPalm / production en Coolify |
+| PostgreSQL y RabbitMQ | Running en el inventario de producción. | Instancia de datos y mensajería administrada con Coolify. |
+| Web Application | Se comprobó el acceso autenticado como administrador, agricultor y agrónomo. | https://smartpalm-webapp.onrender.com/auth/login |
+| Edge API, Edge Node e IoT | Recepción y reenvío de telemetría observados. | [Registro de ejecución](#7225-execution-evidence-for-sprint-review) |
+| Landing Page y Mobile Application | Código versionado en GitHub. | [Revisiones de producto](#7223-development-evidence-for-sprint-review) |
+
+El inventario de producción de Coolify muestra diez recursos en estado Running. Incluye el API Gateway, los siete microservicios, PostgreSQL y RabbitMQ.
+
+![Recursos de SmartPalm en ejecución en el entorno de producción de Coolify](../../assets/chapter7/sprint-2/deployment/coolify-recursos-produccion-tf1.png)
+
+![Historial de despliegues recientes de SmartPalm en Coolify](../../assets/chapter7/sprint-2/deployment/coolify-despliegues-tf1.png)
+
+En el panel de despliegue, Coolify muestra despliegues con estado Success para Gateway, Field, Agronomy y Alert. La captura de la aplicación Gateway muestra el estado Running, el dominio HTTPS y el puerto 8080.
+
+![Estado y acceso del API Gateway en Coolify](../../assets/chapter7/sprint-2/deployment/coolify-gateway-acceso-tf1.png)
+
+**Activos versionados.** Los repositorios de backend y Gateway contienen Dockerfile y configuración Compose en las revisiones indicadas. WebApp contiene el script de configuración de la URL del API para el build de producción. Los enlaces identifican los archivos declarativos.
+
+| Producto | Rama y SHA | Configuración versionada |
+| --- | --- | --- |
+| SmartPalm.IdentityService | develop / [3e7fe663b9c9](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IdentityService/tree/3e7fe663b9c9fbb2e63cc7e4d24663895512a48a) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IdentityService/blob/3e7fe663b9c9fbb2e63cc7e4d24663895512a48a/Dockerfile) · [compose.production.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IdentityService/blob/3e7fe663b9c9fbb2e63cc7e4d24663895512a48a/compose.production.yaml) |
+| SmartPalm.CropService | develop / [c0c8315e1233](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.CropService/tree/c0c8315e123390f727048f0a42a8b29155e3c2e7) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.CropService/blob/c0c8315e123390f727048f0a42a8b29155e3c2e7/Dockerfile) · [compose.coolify.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.CropService/blob/c0c8315e123390f727048f0a42a8b29155e3c2e7/compose.coolify.yaml) |
+| SmartPalm.DeviceService | develop / [ee4dd8819e04](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.DeviceService/tree/ee4dd8819e048c54d91090e93489c827a4c00a66) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.DeviceService/blob/ee4dd8819e048c54d91090e93489c827a4c00a66/Dockerfile) · [compose.coolify.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.DeviceService/blob/ee4dd8819e048c54d91090e93489c827a4c00a66/compose.coolify.yaml) |
+| SmartPalm.IngestionService | develop / [7da8bb6da6aa](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IngestionService/tree/7da8bb6da6aa0ce7ff3c2a51756730fecc99ac9b) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IngestionService/blob/7da8bb6da6aa0ce7ff3c2a51756730fecc99ac9b/Dockerfile) · [compose.deploy.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.IngestionService/blob/7da8bb6da6aa0ce7ff3c2a51756730fecc99ac9b/compose.deploy.yaml) |
+| SmartPalm.AlertService | develop / [f472650d3559](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AlertService/tree/f472650d35597d87ee9f8b008870a7308330cc44) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AlertService/blob/f472650d35597d87ee9f8b008870a7308330cc44/Dockerfile) · [compose.production.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AlertService/blob/f472650d35597d87ee9f8b008870a7308330cc44/compose.production.yaml) |
+| SmartPalm.AgronomyService | develop / [9b77c7e0b3ca](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AgronomyService/tree/9b77c7e0b3cab84e763326d2697132c0f0fe828a) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AgronomyService/blob/9b77c7e0b3cab84e763326d2697132c0f0fe828a/Dockerfile) · [compose.coolify.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.AgronomyService/blob/9b77c7e0b3cab84e763326d2697132c0f0fe828a/compose.coolify.yaml) |
+| SmartPalm.FieldService | develop / [e9d1d1605022](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/tree/e9d1d1605022fa8c3df45b260cc2d626ff397a8b) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/blob/e9d1d1605022fa8c3df45b260cc2d626ff397a8b/Dockerfile) · [compose.production.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.FieldService/blob/e9d1d1605022fa8c3df45b260cc2d626ff397a8b/compose.production.yaml) |
+| SmartPalm.ApiGateway | develop / [a732540845e6](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/tree/a732540845e60771e46397a1b861984f3d89938d) | [Dockerfile](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/blob/a732540845e60771e46397a1b861984f3d89938d/Dockerfile) · [compose.production.yaml](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm.ApiGateway/blob/a732540845e60771e46397a1b861984f3d89938d/compose.production.yaml) |
+| SmartPalm-WebApp | develop / [8c0df0eb387a](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-WebApp/tree/8c0df0eb387ae606d82bb6682376b0ffec893de5) | [write-env.mjs](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-WebApp/blob/8c0df0eb387ae606d82bb6682376b0ffec893de5/scripts/write-env.mjs) · [package.json](https://github.com/1ASI0728-Equipo2-Arquitectura-Software/SmartPalm-WebApp/blob/8c0df0eb387ae606d82bb6682376b0ffec893de5/package.json) |
